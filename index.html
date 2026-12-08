@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Waseem Akram Mansoori | Remote Accounting & Export Operations</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Nastaliq Urdu for subtle bilingual touch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        urdu: ['Noto Nastaliq Urdu', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#162c46',
+                            900: '#0f1f33',
+                            950: '#091320',
+                        },
+                        emerald: {
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Print-friendly adjustments */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+            section { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- Top Quick-Edit Setup Banner (Dismissible - Helps Waseem update his phone/email before publishing) -->
+    <div id="setupBanner" class="no-print bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-center sm:text-left">
+                <i class="fa-solid fa-circle-info text-amber-600"></i>
+                <span><strong>Setup Note:</strong> Update your exact WhatsApp number & Email in the <a href="#contact" class="underline font-semibold hover:text-amber-700">Contact Section</a> (or inside the HTML file) before publishing live.</span>
+            </div>
+            <button onclick="document.getElementById('setupBanner').style.display='none'" class="text-amber-700 hover:text-amber-950 font-medium px-2 py-0.5 rounded bg-amber-100/80 text-xs">
+                Dismiss
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-18 py-3">
+                <!-- Brand / Name -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center font-bold text-lg shadow-sm group-hover:bg-emerald-700 transition">
+                        WM
+                    </div>
+                    <div>
+                        <span class="block font-bold text-navy-900 text-base sm:text-lg leading-tight">M. Waseem Akram Mansoori</span>
+                        <span class="block text-xs text-slate-500 font-medium">Remote Accounting &bull; Export Operations</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#home" class="hover:text-navy-900 transition">Home</a>
+                    <a href="#services" class="hover:text-navy-900 transition">Services</a>
+                    <a href="#tools" class="hover:text-navy-900 transition">Expertise &amp; Tools</a>
+                    <a href="#why-me" class="hover:text-navy-900 transition">Why Choose Me</a>
+                    <a href="#quote" class="hover:text-navy-900 transition">Request Quote</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#quote" class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Get a Quote</span>
+                    </a>
+                    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Home</a>
+            <a href="#services" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Services</a>
+            <a href="#tools" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Expertise &amp; Tools</a>
+            <a href="#why-me" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Why Choose Me</a>
+            <a href="#quote" class="mobile-link block px-3 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold text-center mt-2">Request Quote / WhatsApp</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden">
+        <!-- Subtle decorative grid -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Value Proposition -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-emerald-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Karachi, Pakistan &bull; Serving Global &amp; Local Clients Remotely</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        Precision <span class="text-emerald-400">Remote Accounting</span> &amp; End-to-End <span class="text-sky-300">Export Operations</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Backed by <strong>7+ years of hands-on industry experience</strong> in Pakistan Single Window (PSW), FBR Sales Tax/Iris compliance, Commercial &amp; Proforma Invoicing, Financial Instrument (FI) verification, and multi-sheet Excel financial ledgers. I help exporters, trading houses, and international businesses keep their books accurate and shipments moving without delays.
+                    </p>
+
+                    <!-- Subtle Urdu tagline -->
+                    <p class="font-urdu text-slate-300 text-base sm:text-lg leading-loose pt-1" dir="rtl">
+                        ایکسپورٹ ڈاکومنٹیشن، پی ایس ڈبلیو (PSW)، ایف بی آر سیلز ٹیکس اور ریموٹ اکاؤنٹنگ کی مکمل اور قابلِ اعتماد سروسز
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#quote" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-950/40 transition text-center">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>Build Custom Service Quote</span>
+                        </a>
+                        <a href="#services" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition text-center">
+                            <span>Explore Services</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">7+ Yrs</div>
+                            <div class="text-xs sm:text-sm text-slate-400">Export &amp; Accounts Experience</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-400">PSW, FBR &amp; FI Compliance</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-sky-300">Global</div>
+                            <div class="text-xs sm:text-sm text-slate-400">Payoneer &amp; Bank Ready</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Profile Snapshot Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-200">
+                        <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-navy-900 to-emerald-700 text-white flex items-center justify-center text-2xl font-bold shadow-md shrink-0">
+                                MW
+                            </div>
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-bold text-navy-900">Muhammad Waseem Akram Mansoori</h2>
+                                <p class="text-sm text-emerald-700 font-semibold">Senior Export &amp; Accounts Specialist</p>
+                                <p class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot mr-1"></i> Karachi, Pakistan (GMT+5)</p>
+                            </div>
+                        </div>
+
+                        <div class="py-5 space-y-3.5 text-sm">
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                                </span>
+                                <div>
+                                    <p class="font-semibold text-slate-900">Remote Bookkeeping &amp; Excel Ledgers</p>
+                                    <p class="text-slate-500 text-xs">Vendor accounts, profit-sharing sheets, AR/AP &amp; FBR tax filings.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-ship"></i>
+                                </span>
+                                <div>
+                                    <p class="font-semibold text-slate-900">Export Operations &amp; PSW / WeBOC</p>
+                                    <p class="text-slate-500 text-xs">Commercial/Proforma Invoices, FI approvals, COO &amp; shipment tracking.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-globe"></i>
+                                </span>
+                                <div>
+                                    <p class="font-semibold text-slate-900">Flexible International Engagement</p>
+                                    <p class="text-slate-500 text-xs">Monthly retainer or per-shipment support via Payoneer / Wire / Local Bank.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Available for New Clients
+                            </span>
+                            <span>Fast Turnaround</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Core Service Pillars -->
+    <section id="services" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Core Service Pillars</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-3">Specialized Back-Office &amp; Trade Support</h2>
+            <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                Whether you need structured financial bookkeeping or complete export documentation management, I deliver accurate, audit-ready work remotely.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Pillar 1: Remote Accounting & Bookkeeping -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl border border-emerald-100">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-slate-700">Pillar 01 &bull; Finance</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-navy-900 mb-2">Remote Accounting &amp; Bookkeeping</h3>
+                    <p class="text-slate-600 text-sm mb-6">
+                        Clean, reconciled, and transparent financial records tailored for trading companies, exporters, and remote businesses.
+                    </p>
+
+                    <ul class="space-y-3.5 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                            <span><strong>Daily &amp; Monthly General Ledgers:</strong> Complete income, expense, cashbook, and bank ledger maintenance with zero discrepancies.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                            <span><strong>Multi-Sheet Vendor &amp; Profit-Sharing Accounts:</strong> Partner/joint-venture accounting, supplier balances, and shipment-wise profit &amp; loss tracking.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                            <span><strong>Accounts Receivable / Payable Reconciliation:</strong> Tracking client advances, pending export remittances, vendor bills, and aging reports.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                            <span><strong>FBR Sales Tax Invoicing &amp; Compliance:</strong> FBR Iris portal entries, sales tax invoice generation, and Annex-C / monthly return preparation support.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                            <span><strong>Custom Excel Financial Dashboards:</strong> Automated formulas (`SUMIF`, `XLOOKUP`, pivot summaries) for instant management visibility.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs text-slate-500 font-medium">Weekly / Monthly Reporting</span>
+                    <button onclick="selectServicePreset('Remote Accounting & Bookkeeping')" class="text-sm font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1.5">
+                        <span>Request Accounting Quote</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pillar 2: Export Documentation & Operations Support -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center text-2xl border border-sky-100">
+                            <i class="fa-solid fa-file-export"></i>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-slate-700">Pillar 02 &bull; Trade Ops</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-navy-900 mb-2">Export Documentation &amp; Operations</h3>
+                    <p class="text-slate-600 text-sm mb-6">
+                        Error-free pre-shipment and post-shipment documentation ensuring smooth customs clearance and timely bank realization.
+                    </p>
+
+                    <ul class="space-y-3.5 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-sky-600 mt-1"></i>
+                            <span><strong>Proforma &amp; Commercial Invoices + Packing Lists:</strong> Buyer-compliant export documentation with exact carton weights, CBM, and Incoterms.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-sky-600 mt-1"></i>
+                            <span><strong>PSW &amp; WeBOC Filings:</strong> End-to-end Goods Declaration (GD) preparation, document attachment, and status monitoring on Pakistan Single Window.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-sky-600 mt-1"></i>
+                            <span><strong>HS Code Classification:</strong> Accurate PCT / HS tariff classification for food items, textiles, FMCG, and general merchandise.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-sky-600 mt-1"></i>
+                            <span><strong>Financial Instrument (FI) &amp; Remittance Verification:</strong> Bank FI requests, E-Form / PSW linking, advance payment mapping, and export proceeds realization.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-sky-600 mt-1"></i>
+                            <span><strong>COO (KCCI) &amp; Phytosanitary / Fumigation Coordination:</strong> Certificate of Origin, DPP Phytosanitary certificates, Health Certificates, and clearing agent follow-ups.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs text-slate-500 font-medium">Per-Shipment or Monthly Retainer</span>
+                    <button onclick="selectServicePreset('Export Documentation & Operations')" class="text-sm font-semibold text-sky-700 hover:text-sky-800 inline-flex items-center gap-1.5">
+                        <span>Request Export Ops Quote</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools & Systems Section -->
+    <section id="tools" class="py-16 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-navy-900 bg-slate-100 px-3 py-1 rounded-full">Platforms &amp; Software</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-3">Expertise &amp; Operational Tools</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Proficient in regulatory portals, accounting software, and structured spreadsheet automation.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-table"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-base">Microsoft Excel Advanced Ledgers</h3>
+                        <p class="text-xs text-slate-600 mt-1">Dynamic summaries, multi-order tracking, automated cost-vs-sale sheets, and error-proof formulas.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-base">Pakistan Single Window (PSW)</h3>
+                        <p class="text-xs text-slate-600 mt-1">Subscription management, Financial Instruments (FI), Single Declarations (SD), and regulatory permits.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-sky-700 text-white flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-base">FBR Iris &amp; Sales Tax Portal</h3>
+                        <p class="text-xs text-slate-600 mt-1">Sales tax invoice reporting, buyer/supplier verification, and monthly tax compliance records.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-700 text-white flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-boxes-packing"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-base">WeBOC Customs System</h3>
+                        <p class="text-xs text-slate-600 mt-1">Goods Declaration (GD) review, container/BL tracking, and customs clearing agent coordination.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-teal-700 text-white flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-base">QuickBooks &amp; Cloud Accounting</h3>
+                        <p class="text-xs text-slate-600 mt-1">Chart of accounts setup, invoicing, expense categorization, and bank feed reconciliation.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-amber-600 text-white flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-base">International Trade Documentation</h3>
+                        <p class="text-xs text-slate-600 mt-1">LC / TT / Advance payment terms, Bill of Lading (BL) drafts, KCCI COO, and Phytosanitary workflows.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Me Section -->
+    <section id="why-me" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-navy-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Why Work With Me</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                        One Reliable Partner for Both Your Shipments &amp; Your Numbers
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Most businesses hire separate people for export documentation and accounting—leading to mismatched invoices, untracked supplier advances, and delayed bank reconciliations. I bridge both worlds seamlessly.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <i class="fa-solid fa-shield-halved text-emerald-400 text-xl mb-3"></i>
+                        <h3 class="font-bold text-base mb-1">Zero-Discrepancy Accuracy</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Every Proforma Invoice, FI number, vendor payment, and carton count is cross-checked before submission.</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <i class="fa-solid fa-clock text-sky-400 text-xl mb-3"></i>
+                        <h3 class="font-bold text-base mb-1">7+ Years Practical Field Insight</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Hands-on command over Karachi port/customs workflows, KCCI, DPP, and commercial banking procedures.</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <i class="fa-solid fa-piggy-bank text-amber-400 text-xl mb-3"></i>
+                        <h3 class="font-bold text-base mb-1">Cost-Effective Remote Model</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Save full-time office overhead while getting senior-level operational and bookkeeping support on demand.</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <i class="fa-solid fa-handshake text-emerald-400 text-xl mb-3"></i>
+                        <h3 class="font-bold text-base mb-1">Confidential &amp; Transparent</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Strict data privacy for your buyer lists, supplier rates, and financial statements with clear daily updates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Service Quote / Scope Estimator & Contact Section -->
+    <section id="quote" class="py-16 sm:py-24 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Interactive Scope Estimator</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-3">Request a Custom Quote or Consultation</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    Select the services you need, choose your preferred engagement model, and generate an instant summary to send via WhatsApp or Email.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Interactive Form -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <form id="quoteForm" class="space-y-6" onsubmit="event.preventDefault(); generateInquirySummary();">
+                        <!-- Step 1: Select Services -->
+                        <div>
+                            <label class="block text-sm font-bold text-navy-900 mb-3">1. Select Services Needed (Check all that apply):</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="cursor-pointer flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-emerald-500 bg-slate-50/60 transition">
+                                    <input type="checkbox" name="service" value="Remote Accounting & Bookkeeping" class="service-checkbox mt-1 w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500" checked>
+                                    <div>
+                                        <span class="block text-sm font-semibold text-slate-900">Remote Accounting</span>
+                                        <span class="block text-xs text-slate-500">Ledgers, AR/AP, Reconciliation</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-emerald-500 bg-slate-50/60 transition">
+                                    <input type="checkbox" name="service" value="Export Documentation & Operations" class="service-checkbox mt-1 w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500" checked>
+                                    <div>
+                                        <span class="block text-sm font-semibold text-slate-900">Export Documentation</span>
+                                        <span class="block text-xs text-slate-500">Invoices, Packing List, COO, BL</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-emerald-500 bg-slate-50/60 transition">
+                                    <input type="checkbox" name="service" value="PSW / WeBOC & FBR Sales Tax Compliance" class="service-checkbox mt-1 w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500">
+                                    <div>
+                                        <span class="block text-sm font-semibold text-slate-900">PSW / FBR Tax Support</span>
+                                        <span class="block text-xs text-slate-500">FI, GD Filings, FBR Iris Invoices</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-emerald-500 bg-slate-50/60 transition">
+                                    <input type="checkbox" name="service" value="Custom Excel Financial Ledger Setup" class="service-checkbox mt-1 w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500">
+                                    <div>
+                                        <span class="block text-sm font-semibold text-slate-900">Excel Ledger Setup</span>
+                                        <span class="block text-xs text-slate-500">Automated Order &amp; Profit Sheets</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Engagement Type & Volume -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="engagementType" class="block text-sm font-bold text-navy-900 mb-2">2. Engagement Model</label>
+                                <select id="engagementType" onchange="updateSummaryPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                    <option value="Monthly Retainer (Ongoing Support)">Monthly Retainer (Ongoing Support)</option>
+                                    <option value="Per-Shipment / Per-Order Basis">Per-Shipment / Per-Order Basis</option>
+                                    <option value="One-Time Excel / Ledger Setup Project">One-Time Excel / Ledger Setup Project</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="workloadVolume" class="block text-sm font-bold text-navy-900 mb-2">3. Estimated Monthly Volume</label>
+                                <select id="workloadVolume" onchange="updateSummaryPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                    <option value="Starter (1–5 Shipments / Low Volume)">Starter (1–5 Shipments / Light Books)</option>
+                                    <option value="Growth (6–15 Shipments / Regular Ledgers)" selected>Growth (6–15 Shipments / Regular Books)</option>
+                                    <option value="Enterprise (15+ Shipments / Full Operations)">Enterprise (15+ Shipments / Full Ops)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Client Details -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="clientName" class="block text-sm font-semibold text-slate-700 mb-1.5">Your Name *</label>
+                                <input type="text" id="clientName" required placeholder="e.g., Ahmed Khan / John Smith" oninput="updateSummaryPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label for="companyName" class="block text-sm font-semibold text-slate-700 mb-1.5">Company / Business Name</label>
+                                <input type="text" id="companyName" placeholder="e.g., Global Exports Ltd." oninput="updateSummaryPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="clientContact" class="block text-sm font-semibold text-slate-700 mb-1.5">Your Email or WhatsApp *</label>
+                                <input type="text" id="clientContact" required placeholder="+92 300 0000000 or name@company.com" oninput="updateSummaryPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label for="clientCountry" class="block text-sm font-semibold text-slate-700 mb-1.5">Country / Location</label>
+                                <input type="text" id="clientCountry" placeholder="e.g., Pakistan, UAE, UK, USA" oninput="updateSummaryPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="projectNotes" class="block text-sm font-semibold text-slate-700 mb-1.5">Brief Scope / Requirements</label>
+                            <textarea id="projectNotes" rows="3" placeholder="Tell me about your export products, accounting software, or specific deadlines..." oninput="updateSummaryPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-semibold px-6 py-3 rounded-xl transition shadow-sm">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Refresh Inquiry Preview</span>
+                            </button>
+                            <button type="button" onclick="copyInquiryText()" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-5 py-3 rounded-xl border border-slate-300 transition">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copy Summary</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Live Inquiry Summary & Direct Contact Card -->
+                <div id="contact" class="lg:col-span-5 space-y-6">
+                    <!-- Live Preview Box -->
+                    <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-lg border border-navy-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Live Inquiry Preview</span>
+                            <span id="copyBadge" class="hidden text-xs bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">Copied!</span>
+                        </div>
+                        <pre id="summaryPreviewBox" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-200 bg-navy-950/70 p-4 rounded-xl border border-white/10 leading-relaxed min-h-[210px]"></pre>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                            <button type="button" onclick="sendViaWhatsApp()" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-4 rounded-xl transition text-sm shadow">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Send on WhatsApp</span>
+                            </button>
+                            <button type="button" onclick="sendViaEmail()" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-navy-900 font-semibold py-3 px-4 rounded-xl transition text-sm shadow">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>Send via Email</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Direct Contact & Payment Info (Editable Placeholders) -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-navy-900 text-lg">Direct Contact &amp; Billing</h3>
+                            <span class="text-[11px] font-semibold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Editable Info</span>
+                        </div>
+
+                        <div class="space-y-3 text-sm">
+                            <!-- Phone / WhatsApp -->
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <i class="fa-brands fa-whatsapp text-emerald-600 text-lg mt-0.5"></i>
+                                <div class="w-full">
+                                    <span class="block text-xs text-slate-500">Phone / WhatsApp (Update your exact number)</span>
+                                    <input id="ownerWhatsAppInput" type="text" value="+92-312-1170272" aria-label="Owner WhatsApp Number" class="font-semibold text-navy-900 bg-transparent border-b border-dashed border-slate-300 focus:border-emerald-600 focus:outline-none w-full py-0.5">
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <i class="fa-solid fa-envelope text-sky-600 text-base mt-1"></i>
+                                <div class="w-full">
+                                    <span class="block text-xs text-slate-500">Business Email (Update your exact email)</span>
+                                    <input id="ownerEmailInput" type="email" value="Wsheikh073@gmail.com" aria-label="Owner Email Address" class="font-semibold text-navy-900 bg-transparent border-b border-dashed border-slate-300 focus:border-emerald-600 focus:outline-none w-full py-0.5">
+                                </div>
+                            </div>
+
+                            <!-- LinkedIn -->
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <i class="fa-brands fa-linkedin text-blue-700 text-lg mt-0.5"></i>
+                                <div class="w-full">
+                                    <span class="block text-xs text-slate-500">LinkedIn Profile</span>
+                                    <input id="ownerLinkedInInput" type="text" value="https://www.linkedin.com/in/muhammad-waseem-akram-mansoori-826609323?utm_source=share_via&utm_content=profile&utm_medium=member_android" aria-label="Owner LinkedIn" class="font-semibold text-navy-900 bg-transparent border-b border-dashed border-slate-300 focus:border-emerald-600 focus:outline-none w-full py-0.5 text-xs sm:text-sm">
+                                </div>
+                            </div>
+
+                            <!-- Payoneer & Bank Payment Note -->
+                            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 space-y-1">
+                                <div class="font-bold flex items-center gap-1.5 text-emerald-800">
+                                    <i class="fa-solid fa-credit-card"></i>
+                                    <span>International &amp; Local Payments Accepted</span>
+                                </div>
+                                <p class="text-emerald-900 leading-relaxed">
+                                    <strong>Payoneer-Ready</strong> for international clients (USD / EUR / GBP invoicing &amp; global bank transfers) as well as direct <strong>Pakistani Bank Transfer (IBAN)</strong> for local exporters.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div>
+                <p class="text-white font-semibold">Muhammad Waseem Akram Mansoori</p>
+                <p class="text-slate-400 text-xs mt-0.5">Remote Accounting &amp; Bookkeeping &bull; Export Documentation &amp; Operations &bull; Karachi, Pakistan</p>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="#home" class="hover:text-white transition">Home</a>
+                <a href="#services" class="hover:text-white transition">Services</a>
+                <a href="#tools" class="hover:text-white transition">Tools</a>
+                <a href="#quote" class="hover:text-white transition">Get Quote</a>
+            </div>
+            <p class="text-xs text-slate-500">&copy; 2026 Muhammad Waseem Akram Mansoori. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Box (Replaces alert) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toastMessage">Action completed.</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Show non-blocking notification toast
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Preset selector when clicking "Request Quote" on a specific service card
+        function selectServicePreset(serviceName) {
+            const checkboxes = document.querySelectorAll('.service-checkbox');
+            checkboxes.forEach(cb => {
+                cb.checked = (cb.value === serviceName);
+            });
+            updateSummaryPreview();
+            document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Selected: ${serviceName}`);
+        }
+
+        // Build formatted inquiry text
+        function buildInquiryText() {
+            const selectedServices = Array.from(document.querySelectorAll('.service-checkbox:checked'))
+                .map(cb => `• ${cb.value}`);
+            const servicesText = selectedServices.length > 0 ? selectedServices.join('\n') : '• General Consultation';
+
+            const engagement = document.getElementById('engagementType').value;
+            const volume = document.getElementById('workloadVolume').value;
+            const name = document.getElementById('clientName').value.trim() || '[Your Name]';
+            const company = document.getElementById('companyName').value.trim() || 'N/A';
+            const contact = document.getElementById('clientContact').value.trim() || '[Your Contact]';
+            const country = document.getElementById('clientCountry').value.trim() || 'Not specified';
+            const notes = document.getElementById('projectNotes').value.trim() || 'Looking forward to discussing requirements.';
+
+            return `Assalam-o-Alaikum / Hello Waseem,\n\nI would like to request a quote for the following services:\n\nSERVICES REQUIRED:\n${servicesText}\n\nENGAGEMENT & VOLUME:\n• Model: ${engagement}\n• Estimated Volume: ${volume}\n\nCLIENT DETAILS:\n• Name: ${name}\n• Company: ${company}\n• Contact: ${contact}\n• Location: ${country}\n\nNOTES:\n${notes}`;
+        }
+
+        // Update live preview box
+        function updateSummaryPreview() {
+            document.getElementById('summaryPreviewBox').textContent = buildInquiryText();
+        }
+
+        function generateInquirySummary() {
+            updateSummaryPreview();
+            showToast('Inquiry summary updated!');
+        }
+
+        // Copy text to clipboard using execCommand fallback for maximum compatibility
+        function copyInquiryText() {
+            const text = buildInquiryText();
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            tempArea.style.position = 'fixed';
+            tempArea.style.left = '-9999px';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                const badge = document.getElementById('copyBadge');
+                badge.classList.remove('hidden');
+                setTimeout(() => badge.classList.add('hidden'), 2500);
+                showToast('Inquiry summary copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically. Please select and copy the text box.');
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        // Open WhatsApp with pre-filled message
+        function sendViaWhatsApp() {
+            const rawPhone = document.getElementById('ownerWhatsAppInput').value;
+            const digitsOnly = rawPhone.replace(/\D/g, '');
+            const text = encodeURIComponent(buildInquiryText());
+
+            if (!digitsOnly || digitsOnly.length < 10) {
+                showToast('Please enter a valid WhatsApp number (e.g. 923001234567) in Direct Contact first.');
+                document.getElementById('ownerWhatsAppInput').focus();
+                return;
+            }
+            window.open(`https://wa.me/${digitsOnly}?text=${text}`, '_blank', 'noopener');
+        }
+
+        // Open default Email client with pre-filled subject & body
+        function sendViaEmail() {
+            const ownerEmail = document.getElementById('ownerEmailInput').value.trim();
+            if (!ownerEmail || !ownerEmail.includes('@')) {
+                showToast('Please enter a valid Email address in Direct Contact first.');
+                document.getElementById('ownerEmailInput').focus();
+                return;
+            }
+            const clientName = document.getElementById('clientName').value.trim() || 'Prospective Client';
+            const subject = encodeURIComponent(`Service Inquiry: Remote Accounting / Export Ops - ${clientName}`);
+            const body = encodeURIComponent(buildInquiryText());
+            window.location.href = `mailto:${ownerEmail}?subject=${subject}&body=${body}`;
+        }
+
+        // Attach listeners to checkboxes & initialize preview on page load
+        document.querySelectorAll('.service-checkbox').forEach(cb => {
+            cb.addEventListener('change', updateSummaryPreview);
+        });
+        window.addEventListener('DOMContentLoaded', updateSummaryPreview);
+    </script>
+</body>
+</html>
